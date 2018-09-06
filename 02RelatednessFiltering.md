@@ -1,11 +1,10 @@
-The purpose of relatedness filtering is to remove duplicate records and individuals who may be highly related. Relatedness filtering consists of six basic parts:
+The purpose of relatedness filtering is to remove duplicate records and individuals who may be highly related. Relatedness filtering consists of five basic parts:
 
 1. Creates a pruned list of SNP IDs
-2. Determine the relatedness of samples
-3. Generate a list of samples to remove by relatedness
+2. Determine the identity by descent of samples
+3. Check the heterozygosity distribution of samples and the existence of samples
 4. LD prune samples
-5. optionally remove duplicate or related samples
-6. Regenerate heterozygosity estimates from filtered samples for validation
+5. optionally remove duplicate or related samples & regenerate heterozygosity estimates from filtered samples
 
 The ability to remove samples based on relatedness has been created as optional because some sample groups may be too small to remove a large number of individuals based on cryptic relatedness, in which case samples will simply be LD pruned and heterozygous outliers will be noted.
 ## Options
@@ -35,3 +34,33 @@ BfileDefault=~/QC/QCStep2/QCStep2
 OutputDirDefault=~/QC
 RelatednessDefault=0.25
 ```
+
+## File Details  
+
+### 1. Creates a pruned list of SNP IDs  
+
+* **01LD_prune_list**  
+Contains a list of snps that can be kept or removed based on linkage disequilibrium pruning. Created using the plink option --indep-pairwise with the inputs of 50 5 0.3  
+
+### 2. Determine the identity by descent of samples
+
+* **02relatedness**  
+an analysis of the sample genomes to to identify the identity by descent of individuals. Generated using the plink --genome option.  
+* **IBD.png**  
+A graph of the identity by descent of samples. Generated from the .genome file using the Rscript ibd.R  
+
+### 3. Check the heterozygosity distribution of samples and the existence of outlier samples 
+
+* **03het_unfiltered**  
+Heterozygosity estimates of the unfiltered bfile. generated using the plink option --het
+
+### 4. LD prune samples
+
+* **04LD_pruned**  
+LD prunes the snps from the bfiles. Generated using the plink option --extract  
+
+### 5. optionally remove duplicate or related samples & regenerate heterozygosity estimates from filtered samples
+
+* **05without_relateds**  
+
+* **06het_without_relateds**
