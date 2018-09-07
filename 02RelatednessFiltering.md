@@ -7,6 +7,13 @@ The purpose of relatedness filtering is to remove duplicate records and individu
 5. optionally remove duplicate or related samples & regenerate heterozygosity estimates from filtered samples
 
 The ability to remove samples based on relatedness has been created as optional because some sample groups may be too small to remove a large number of individuals based on cryptic relatedness, in which case samples will simply be LD pruned and heterozygous outliers will be noted.
+## Example
+```
+./02RelatednessFiltering -b $DATA/examplebfiles -r 0.25
+```
+
+In this example, the bfiles examplebfiles will undergo LD pruning, heterozygosity estimation, and will have individuals with relatedness estimate >0.25 removed.  
+
 ## Options
 
 ```
