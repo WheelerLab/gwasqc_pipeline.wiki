@@ -62,5 +62,6 @@ LD prunes the snps from the bfiles. Generated using the plink option --extract
 ### 5. optionally remove duplicate or related samples & regenerate heterozygosity estimates from filtered samples
 
 * **05without_relateds**  
-
-* **06het_without_relateds**
+Bfiles that remove individuals who are related based on the relatedness cutoff provided by the user. Generated using plinks --rel-cutoff option.  
+* **06het_without_relateds**  
+Heterozygosity estimates of the population after related individuals have been removed.
