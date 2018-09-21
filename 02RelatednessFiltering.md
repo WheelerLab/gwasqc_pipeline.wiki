@@ -41,9 +41,11 @@ By default this script uses a set of bfiles generated in 01MissingnessFiltering 
 
 **Complete Defaults**
 ```
-BfileDefault=~/QC/QCStep2/QCStep2 
+BfileDefault=~/QC/missingness_hwe_steps/05filtered_HWE
+PrefilterDefault=none
 OutputDirDefault=~/QC
-RelatednessDefault=0.25
+RelatednessDefault=1
+RunIBD=true
 ```
 
 ## File Details  
