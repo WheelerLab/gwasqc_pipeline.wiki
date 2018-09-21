@@ -25,9 +25,13 @@ In this example, the bfiles examplebfiles will undergo LD pruning, heterozygosit
           Full path to the bed file you wish to use, used when bim/bed/fam do not share their prefix. For ex /path/to/file.bed
       --fam 
           Full path to the bim file you wish to use, used when bim/bed/fam do not share their prefix. For ex /path/to/file.fam
+      -k or --keep 
+          List of individuals you would like to keep. mutually exclusive with remove
       -o or --output 
           directory where you'd like to send all your QC results. By Default ~/QC
-      -r or --relatedness
+      --offplotibd 
+          Plotting IBD is typically necessary only once per data set. Since it can also take a considerable amount of time given a large population, this option toggles off ibd plotting for a particular run.
+      --rel or --relatedness
           Relatedness threshold you'd like to filter by, a number zero to one. Will remove individuals who show identity by descent of greater than threshold.
 ```
 
