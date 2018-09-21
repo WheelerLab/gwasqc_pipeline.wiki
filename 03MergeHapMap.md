@@ -25,14 +25,16 @@ Merge Hapmap performs multiple functions. As its name suggests it primary handle
           Genotyping call rate threshold used for filtering. By default uses a threshold of 0.01 in other words filters out snps that have a call rate <99%
       -h or --hapmap
           Full path to the directory containing hapmap bim/bed/fam files, assumes they are all in the same directory. Do not have to have to the same name
+      --liftover
+          Calls the liftover.py script to perform liftover and synchonize the files prior to any of the rest of the script.
       --maf
           Minor allele frequency threshold, defines the minimum maf you'd like to filter by
       -o or --output 
           Directory where you'd like to send all your QC results. By Default ~/QC
-      -r or  --remove
-          When provided with a list of individuals, will remove these individuals and make new bfiles without them. In particular, this is used to optioanlly remove heterozygous outliers from the data set.
       -pca 
           Number of principle components you would like to calculate
+      -r or  --remove
+          When provided with a list of individuals, will remove these individuals and make new bfiles without them. In particular, this is used to optionally remove heterozygous outliers from the data set.
 ```
 
 ## Defaults
@@ -41,11 +43,14 @@ By default the pipeline does not run Affymetrix translation of the SNP IDs to rs
 
 **Complete Defaults**
 ```
-BfileDefault=~/QC/QCStep5/QCStep5d/QCStep5d
+AutosomeDefault=False
+BfileDefault=~/QC/relatedness_steps/04without_relateds
 GenotypingThresholdDefault=0.01
 HapMapDirDefault=/home/wheelerlab2/Data/HAPMAP3_hg18/
+LiftOverDefault=False
 MafDefault=0.05
 OutputDirDefault=~/QC
 PCADefault=10
-RunAffeyDefault=F
+PrefilterDefault=none
+RunAffyDefault=F
 ```
