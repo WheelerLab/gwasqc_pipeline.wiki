@@ -9,7 +9,7 @@ The purpose of relatedness filtering is to remove duplicate records and individu
 The ability to remove samples based on relatedness has been created as optional because some sample groups may be too small to remove a large number of individuals based on cryptic relatedness, in which case samples will simply be LD pruned and heterozygous outliers will be noted.
 ## Example
 ```
-./02RelatednessFiltering -b $DATA/examplebfiles -r 0.25
+./02RelatednessFiltering -b $DATA/examplebfiles --rel 0.25
 ```
 
 In this example, the bfiles examplebfiles will undergo LD pruning, heterozygosity estimation, and will have individuals with relatedness estimate >0.25 removed.  
@@ -33,6 +33,8 @@ In this example, the bfiles examplebfiles will undergo LD pruning, heterozygosit
           Plotting IBD is typically necessary only once per data set. Since it can also take a considerable amount of time given a large population, this option toggles off ibd plotting for a particular run.
       --rel or --relatedness
           Relatedness threshold you'd like to filter by, a number zero to one. Will remove individuals who show identity by descent of greater than threshold.
+      -r or --remove
+          Flag used for prefiltering. List of individuals you would like to remove. Mutually exclusive to keep flag.
 ```
 
 ## Default Settings
