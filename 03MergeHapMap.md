@@ -9,7 +9,10 @@ Merge Hapmap performs multiple functions. As its name suggests it primary handle
 6. Filter your merged files based on genotyping rate and minor allele frequency
 7. Run PCA
 
-Please note the importance of optional step zero. While it is not always necessary to remove samples, it should always be considered necessary to translate snp IDs. While step says translation must be to rsID, in reality that is not the case. What's most important is that SNP IDs are the same format between reference population and experimental population (That is, between the populations we are merging together.)
+Please note the importance of optional step zero. While it is not always necessary to remove samples, it should always be considered necessary to translate snp IDs. While step says translation must be to rsID, in reality that is not the case. What's most important is that SNP IDs are the same format between reference population and experimental population (That is, between the populations we are merging together.) RsIDs are simply and currently the most common format.
+
+**Note on the affy option**
+Please be aware that the affy option has a limited scope. While it will likely work with the test data and with affymetrix IDs in general, this may not always be the case. Because of the variety of variant IDs and mapping files it is not feasible to code for all possible translations in this pipeline. For best results the user should translate the IDs themselves to their desired format. Feel free to contact the developer for tips in this regard.
 
 ## Example
 ```
